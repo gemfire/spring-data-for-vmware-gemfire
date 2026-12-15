@@ -27,6 +27,7 @@ import org.springframework.context.annotation.Import;
  * @see org.apache.geode.security.SecurityManager
  * @see org.apache.geode.security.PostProcessor
  * @see Import
+ * @see ApacheShiroImportSelector
  * @see ApacheShiroSecurityConfiguration
  * @see AuthenticationBeanConfiguration
  * @see AutoConfiguredAuthenticationConfiguration
@@ -38,7 +39,7 @@ import org.springframework.context.annotation.Import;
 @Inherited
 @Documented
 @Import({
-	ApacheShiroSecurityConfiguration.class,
+	ApacheShiroImportSelector.class,
 	AuthenticationBeanConfiguration.class,
 	AutoConfiguredAuthenticationConfiguration.class,
 	GeodeIntegratedSecurityConfiguration.class
