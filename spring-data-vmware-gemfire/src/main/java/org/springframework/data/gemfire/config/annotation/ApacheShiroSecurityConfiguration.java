@@ -18,7 +18,6 @@ import org.apache.geode.cache.GemFireCache;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.mgt.DefaultSecurityManager;
 import org.apache.shiro.realm.Realm;
-import org.apache.shiro.spring.LifecycleBeanPostProcessor;
 
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;
@@ -50,7 +49,7 @@ import org.springframework.util.ObjectUtils;
  * @see org.apache.geode.internal.security.SecurityService
  * @see org.apache.shiro.mgt.DefaultSecurityManager
  * @see org.apache.shiro.realm.Realm
- * @see org.apache.shiro.spring.LifecycleBeanPostProcessor
+ * @see ShiroLifecycleBeanPostProcessor
  * @see org.springframework.beans.factory.BeanFactory
  * @see org.springframework.beans.factory.ListableBeanFactory
  * @see org.springframework.context.annotation.Bean
@@ -124,17 +123,17 @@ public class ApacheShiroSecurityConfiguration extends AbstractAnnotationConfigSu
 	}
 
 	/**
-	 * {@link Bean} definition to define, configure and register an Apache Shiro Spring
-	 * {@link LifecycleBeanPostProcessor} to automatically call lifecycle callback methods
+	 * {@link Bean} definition to define, configure and register a
+	 * {@link ShiroLifecycleBeanPostProcessor} to automatically call lifecycle callback methods
 	 * on Shiro security components during Spring container initialization and destruction phases.
 	 *
-	 * @return an instance of the Apache Shiro Spring {@link LifecycleBeanPostProcessor} to handle the lifecycle
+	 * @return an instance of {@link ShiroLifecycleBeanPostProcessor} to handle the lifecycle
 	 * of Apache Shiro security framework components.
-	 * @see org.apache.shiro.spring.LifecycleBeanPostProcessor
+	 * @see ShiroLifecycleBeanPostProcessor
 	 */
 	@Bean
 	public BeanPostProcessor shiroLifecycleBeanPostProcessor() {
-		return new LifecycleBeanPostProcessor();
+		return new ShiroLifecycleBeanPostProcessor();
 	}
 
 	/**
@@ -224,7 +223,7 @@ public class ApacheShiroSecurityConfiguration extends AbstractAnnotationConfigSu
 	}
 
 	/**
-	 * A Spring {@link Condition} to determine whether the user has included (declared) the 'shiro-spring' dependency
+	 * A Spring {@link Condition} to determine whether the user has included (declared) the 'shiro-core' dependency
 	 * on their application's classpath, which is necessary for configuring Apache Shiro to secure Apache Geode
 	 * in a Spring context.
 	 *
@@ -233,7 +232,7 @@ public class ApacheShiroSecurityConfiguration extends AbstractAnnotationConfigSu
 	public static class ApacheShiroPresentCondition implements Condition {
 
 		protected static final String APACHE_SHIRO_LIFECYCLE_BEAN_POST_PROCESSOR_CLASS_NAME =
-			"org.apache.shiro.spring.LifecycleBeanPostProcessor";
+			"org.apache.shiro.util.Initializable";
 
 		public static final String SPRING_DATA_GEMFIRE_SECURITY_SHIRO_ENABLED =
 			"spring.data.gemfire.security.shiro.enabled";

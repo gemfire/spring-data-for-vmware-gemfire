@@ -6,7 +6,7 @@ package org.springframework.data.gemfire.client.support;
 
 import org.apache.geode.cache.client.Pool;
 
-import org.apache.shiro.util.StringUtils;
+import org.springframework.util.StringUtils;
 
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.BeanFactory;

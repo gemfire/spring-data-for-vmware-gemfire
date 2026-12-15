@@ -13,7 +13,7 @@ import java.util.Properties;
 
 import org.apache.geode.security.AuthInitialize;
 
-import org.apache.shiro.util.Assert;
+import org.springframework.util.Assert;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
