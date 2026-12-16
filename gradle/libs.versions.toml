@@ -8,6 +8,7 @@ cacheApiVersion = "1.1.1"
 cdiApiVersion = "4.0.1"
 derbyVersion = "10.9.1.0"
 gemFireTestContainersVersion = "3.0.0"
+gemfireVersion = "10.1.12"
 googleCloudStorageVersion = "2.30.2"
 interceptorApiVersion = "1.2.2"
 jUnitJupiterVersion = "5.10.5"
@@ -16,15 +17,15 @@ jacksonVersion = "2.16.2"
 log4JVersion = "2.19.0"
 logbackVersion = "1.4.14"
 lombokPluginVersion = "8.6"
-lombokVersion = "1.18.38"
+lombokVersion = "1.18.48"
 mockitoVersion = "5.11.0"
 multithreadedTCVersion = "1.01"
 openWebBeansVersion = "2.0.28"
+shiroVersion = "1.13.0"
 snappyVersion = "0.4"
-springBootVersion = "3.3.12"
+springBootVersion = "3.3.13"
 springDependencyManagementVersion = "1.1.7"
 springShellVersion = "1.2.0.RELEASE"
-springShiroVersion = "1.13.0"
 versionCatalogUpdateVersion = "0.8.5"
 versionsVersion = "0.50.0"
 
@@ -61,17 +62,28 @@ multithreadedtc = { module = "edu.umd.cs.mtc:multithreadedtc", version.ref = "mu
 openwebbeans-impl = { module = "org.apache.openwebbeans:openwebbeans-impl", version.ref = "openWebBeansVersion" }
 openwebbeans-se = { module = "org.apache.openwebbeans:openwebbeans-se", version.ref = "openWebBeansVersion" }
 openwebbeans-spi = { module = "org.apache.openwebbeans:openwebbeans-spi", version.ref = "openWebBeansVersion" }
+shiro-core = { module = "org.apache.shiro:shiro-core", version.ref = "shiroVersion" }
 snappy = { module = "org.iq80.snappy:snappy", version.ref = "snappyVersion" }
 spring-boot = { module = "org.springframework.boot:spring-boot", version.ref = "springBootVersion" }
 spring-shell = { module = "org.springframework.shell:spring-shell", version.ref = "springShellVersion" }
-spring-shiro = { module = "org.apache.shiro:shiro-spring", version.ref = "springShiroVersion" }
 
 [plugins]
-versions = { id = "com.github.ben-manes.versions", version.ref = "versionsVersion" }
-version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdateVersion" }
-lombok = { id = "io.freefair.lombok", version.ref = "lombokPluginVersion" }
 dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagementVersion" }
+lombok = { id = "io.freefair.lombok", version.ref = "lombokPluginVersion" }
+version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "versionCatalogUpdateVersion" }
+versions = { id = "com.github.ben-manes.versions", version.ref = "versionsVersion" }
 
 [bundles]
-gemfire = ["gemfire-core", "gemfire-logging", "gemfire-cq", "gemfire-gfsh", "gemfire-wan", "gemfire-tcp-server", "gemfire-deployment-chained-classloader"]
-jackson = ["jackson-annotation", "jackson-databind"]
+gemfire = [
+    "gemfire-core",
+    "gemfire-cq",
+    "gemfire-deployment-chained-classloader",
+    "gemfire-gfsh",
+    "gemfire-logging",
+    "gemfire-tcp-server",
+    "gemfire-wan",
+]
+jackson = [
+    "jackson-annotation",
+    "jackson-databind",
+]
