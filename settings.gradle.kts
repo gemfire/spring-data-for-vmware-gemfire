@@ -31,9 +31,11 @@ dependencyResolutionManagement {
   }
 }
 
-private fun versionOverrideFromProperty(versionCatalogBuilder: VersionCatalogBuilder, propertyName: String, propertiesFile: Properties): String {
-  val propertyValue = providers.systemProperty(propertyName).getOrElse(propertiesFile.getProperty(propertyName))
-  return versionCatalogBuilder.version(propertyName, propertyValue)
+private fun versionOverrideFromProperty(versionCatalogBuilder: VersionCatalogBuilder, propertyName: String, propertiesFile: Properties) {
+  val propertyValue = providers.gradleProperty(propertyName).orNull ?: propertiesFile.getProperty(propertyName)
+  if (propertyValue != null) {
+    versionCatalogBuilder.version(propertyName, propertyValue)
+  }
 }
 
 private fun versionOverrideFromProperties(versionCatalogBuilder: VersionCatalogBuilder, properties: Properties) {
