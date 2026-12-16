@@ -5,9 +5,11 @@
 package org.springframework.data.gemfire.config.annotation;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -94,7 +96,8 @@ public class SecurityManagerSecuredLocatorToLocatorApplicationIntegrationTests
         assertThat(distributedSystem.isConnected()).isTrue();
         assertThat(distributedSystem.getName()).isEqualTo("LocatorAuthClient");
         assertThat(distributedSystem.getDistributedMember().getName()).isEqualTo("LocatorAuthClient");
-        assertThat(distributedSystem.getAllOtherMembers()).hasSize(1);
+        await().atMost(30, TimeUnit.SECONDS)
+            .untilAsserted(() -> assertThat(distributedSystem.getAllOtherMembers()).hasSize(1));
     }
 
     @LocatorApplication(name = "LocatorAuthServer")

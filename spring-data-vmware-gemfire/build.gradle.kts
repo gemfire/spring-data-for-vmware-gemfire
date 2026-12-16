@@ -84,7 +84,7 @@ dependencies {
   api(libs.spring.tx)
   api(libs.spring.web)
   api(libs.spring.data.commons)
-  implementation(libs.spring.shiro)
+  compileOnly(libs.shiro.core)
   implementation(libs.aspectJ)
   implementation(libs.bundles.jackson)
   runtimeOnly(libs.antlr)
@@ -93,6 +93,7 @@ dependencies {
   }
 
   testImplementation(libs.bundles.gemfire)
+  testImplementation(libs.shiro.core)
 
   testImplementation(libs.cdi.api) {
     exclude("javax.annotation", "jsr250-api")
@@ -185,7 +186,7 @@ repositories {
 }
 
 fun getGemFireBaseVersion(): String {
-  val gemfireVersion: String by project
+  val gemfireVersion: String = libs.versions.gemfireVersion.get()
   val split = gemfireVersion.split(".")
   if (split.size < 2) {
     throw RuntimeException("gemfireVersion is malformed")
