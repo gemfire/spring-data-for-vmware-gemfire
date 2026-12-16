@@ -12,7 +12,7 @@ import org.apache.geode.cache.Region;
 import org.apache.geode.cache.client.ClientCache;
 import org.apache.geode.cache.client.ClientRegionShortcut;
 
-import org.apache.shiro.util.Assert;
+import org.springframework.util.Assert;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
