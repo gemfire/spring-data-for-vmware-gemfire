@@ -104,7 +104,7 @@ repositories {
 }
 
 fun getGemFireBaseVersion(): String {
-    val gemfireVersion: String by project
+    val gemfireVersion: String = libs.versions.gemfireVersion.get()
     val split = gemfireVersion.split(".")
     if (split.size < 2) {
         throw RuntimeException("gemfireVersion is malformed")
