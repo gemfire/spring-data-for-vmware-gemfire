@@ -38,7 +38,7 @@ import org.springframework.context.annotation.Import;
 @Inherited
 @Documented
 @Import({
-	ApacheShiroSecurityConfiguration.class,
+	ApacheShiroImportSelector.class,
 	AuthenticationBeanConfiguration.class,
 	AutoConfiguredAuthenticationConfiguration.class,
 	GeodeIntegratedSecurityConfiguration.class
