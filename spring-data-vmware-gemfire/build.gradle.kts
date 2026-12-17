@@ -108,7 +108,7 @@ dependencies {
   api("org.springframework:spring-tx")
   api("org.springframework:spring-web")
   api("org.springframework.data:spring-data-commons")
-  implementation(libs.spring.shiro)
+  compileOnly(libs.shiro.core)
   implementation(libs.aspectJ)
   implementation(libs.bundles.jackson)
   runtimeOnly(libs.antlr)
@@ -117,6 +117,7 @@ dependencies {
   }
 
   testImplementation(libs.bundles.gemfire)
+  testImplementation(libs.shiro.core)
 
   testImplementation(libs.geronimo.jcdi)
   testImplementation(libs.el.api)
