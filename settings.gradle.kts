@@ -84,10 +84,7 @@ fun RepositoryHandler.addGemFireRepositories(
 }
 
 fun VersionCatalogBuilder.overrideProperty(property: String) {
-  val value = System.getProperty(property)
-    ?: (settings as? ExtensionAware)?.extensions?.extraProperties?.let {
-      if (it.has(property)) it.get(property) as? String else null
-    }
+  val value = settings.providers.gradleProperty(property).orNull
   if (value != null) {
     logger.debug("Overriding $property: $value")
     version(property, value)
