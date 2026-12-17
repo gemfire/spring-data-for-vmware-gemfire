@@ -1,33 +1,33 @@
 [versions]
 annotationApiVersion = "2.1.1"
 antlrVersion = "2.7.7"
-aspectJVersion = "1.9.25.1"
+aspectJVersion = "1.9.27"
 assertJVersion = "3.26.3"
 awaitilityVersion = "4.2.2"
 cacheApiVersion = "1.1.1"
 cdiApiVersion = "4.0.1"
 derbyVersion = "10.9.1.0"
 gemFireTestContainersVersion = "3.0.0"
-gemfireVersion = "10.2.7"
+gemfireVersion = "10.2.12"
 googleCloudStorageVersion = "2.45.0"
 interceptorApiVersion = "1.2.2"
 jUnitJupiterVersion = "5.11.4"
 jUnitVersion = "4.13.2"
-jacksonVersion = "2.18.10"
+jacksonVersion = "2.18.13"
 log4JVersion = "2.24.3"
 logbackVersion = "1.5.38"
 lombokPluginVersion = "8.14.4"
-lombokVersion = "1.18.46"
+lombokVersion = "1.18.48"
 mockitoVersion = "5.14.2"
 multithreadedTCVersion = "1.01"
 openWebBeansVersion = "2.0.28"
+shiroVersion = "2.0.6"
 snappyVersion = "0.4"
-springBootVersion = "4.0.8"
-springDataVersion = "2025.1.7"
-springFrameworkVersion = "7.0.9"
+springBootVersion = "4.0.11"
+springDataVersion = "2025.1.9"
+springFrameworkVersion = "7.0.12"
 springShellVersion = "1.2.0.RELEASE"
-springShiroVersion = "2.0.6"
-versionCatalogUpdateVersion = "1.1.1"
+versionCatalogUpdateVersion = "1.1.2"
 versionsVersion = "0.54.0"
 
 [libraries]
@@ -64,12 +64,12 @@ multithreadedtc = { module = "edu.umd.cs.mtc:multithreadedtc", version.ref = "mu
 openwebbeans-impl = { module = "org.apache.openwebbeans:openwebbeans-impl", version.ref = "openWebBeansVersion" }
 openwebbeans-se = { module = "org.apache.openwebbeans:openwebbeans-se", version.ref = "openWebBeansVersion" }
 openwebbeans-spi = { module = "org.apache.openwebbeans:openwebbeans-spi", version.ref = "openWebBeansVersion" }
+shiro-core = { module = "org.apache.shiro:shiro-core", version.ref = "shiroVersion" }
 snappy = { module = "org.iq80.snappy:snappy", version.ref = "snappyVersion" }
 spring-boot = { module = "org.springframework.boot:spring-boot", version.ref = "springBootVersion" }
 spring-data-bom = { module = "org.springframework.data:spring-data-bom", version.ref = "springDataVersion" }
 spring-framework-bom = { module = "org.springframework:spring-framework-bom", version.ref = "springFrameworkVersion" }
 spring-shell = { module = "org.springframework.shell:spring-shell", version.ref = "springShellVersion" }
-spring-shiro = { module = "org.apache.shiro:shiro-spring", version.ref = "springShiroVersion" }
 
 [plugins]
 lombok = { id = "io.freefair.lombok", version.ref = "lombokPluginVersion" }
