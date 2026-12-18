@@ -1,7 +1,7 @@
 [versions]
 annotationApiVersion = "2.1.1"
 antlrVersion = "2.7.7"
-aspectJVersion = "1.9.20.1"
+aspectJVersion = "1.9.27"
 assertJVersion = "3.24.2"
 awaitilityVersion = "4.2.2"
 cacheApiVersion = "1.1.1"
