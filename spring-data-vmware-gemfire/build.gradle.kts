@@ -118,7 +118,7 @@ dependencies {
   implementation("org.springframework:spring-tx")
   implementation("org.springframework:spring-web")
   api("org.springframework.data:spring-data-commons")
-  implementation(libs.spring.shiro)
+  compileOnly(libs.shiro.core)
   implementation(libs.aspectJ)
   implementation(libs.bundles.jackson)
   runtimeOnly(libs.antlr)
@@ -137,6 +137,8 @@ dependencies {
   ).forEach { gemfireLibrary ->
     testImplementation(gemfireLibrary) { exclude(group = "org.springframework") }
   }
+
+  testImplementation(libs.shiro.core)
 
   testImplementation(libs.cdi.api) {
     exclude("javax.annotation", "jsr250-api")

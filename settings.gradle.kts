@@ -49,12 +49,9 @@ dependencyResolutionManagement {
   }
   versionCatalogs {
     create("libs") {
-      // Override gemfireVersion only when explicitly passed as a system property (-D)
-      // or Gradle property (-P). The TOML is the source of truth for normal builds.
-      val gemfireVersion = System.getProperty("gemfireVersion")
-        ?: (settings as? ExtensionAware)?.extensions?.extraProperties?.let {
-          if (it.has("gemfireVersion")) it.get("gemfireVersion") as? String else null
-        }
+      // Override gemfireVersion only when explicitly passed as a Gradle property (-PgemfireVersion).
+      // The TOML is the source of truth for normal builds.
+      val gemfireVersion = providers.gradleProperty("gemfireVersion").orNull
 
       if (gemfireVersion != null) {
         logger.debug("Overriding gemfireVersion: $gemfireVersion")
