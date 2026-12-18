@@ -224,7 +224,7 @@ public class ApacheShiroSecurityConfiguration extends AbstractAnnotationConfigSu
 	public static class ApacheShiroPresentCondition implements Condition {
 
 		protected static final String APACHE_SHIRO_LIFECYCLE_BEAN_POST_PROCESSOR_CLASS_NAME =
-			"org.apache.shiro.util.Initializable";
+			"org.apache.shiro.lang.util.Initializable";
 
 		public static final String SPRING_DATA_GEMFIRE_SECURITY_SHIRO_ENABLED =
 			"spring.data.gemfire.security.shiro.enabled";

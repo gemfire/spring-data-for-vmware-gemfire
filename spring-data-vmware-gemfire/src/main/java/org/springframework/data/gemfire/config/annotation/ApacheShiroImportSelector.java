@@ -22,7 +22,7 @@ import org.springframework.util.ClassUtils;
  */
 public class ApacheShiroImportSelector implements ImportSelector {
 
-	static final String APACHE_SHIRO_SPRING_CLASS_NAME = "org.apache.shiro.util.Initializable";
+	static final String APACHE_SHIRO_SPRING_CLASS_NAME = "org.apache.shiro.lang.util.Initializable";
 
 	@Override
 	public String[] selectImports(AnnotationMetadata importingClassMetadata) {
