@@ -128,9 +128,17 @@ dependencies {
   testImplementation(libs.log4J)
   testImplementation(libs.annotation.api)
   testImplementation(libs.derby)
-  testImplementation(variantOf(libs.openwebbeans.se) { classifier("jakarta") })
-  testImplementation(variantOf(libs.openwebbeans.spi) { classifier("jakarta") })
-  testImplementation(variantOf(libs.openwebbeans.impl) { classifier("jakarta") })
+  testImplementation(variantOf(libs.openwebbeans.se) { classifier("jakarta") }) {
+    isTransitive = false
+  }
+  testImplementation(variantOf(libs.openwebbeans.spi) { classifier("jakarta") }) {
+    isTransitive = false
+  }
+  testImplementation(variantOf(libs.openwebbeans.impl) { classifier("jakarta") }) {
+    isTransitive = false
+  }
+  testImplementation(libs.xbean.finder.shaded)
+  testImplementation(libs.xbean.asm9.shaded)
   testImplementation(libs.assertJ)
   testImplementation(libs.snappy)
   testImplementation(libs.spring.shell) {

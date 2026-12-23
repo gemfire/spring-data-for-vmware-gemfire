@@ -21,6 +21,7 @@ lombokVersion = "1.18.48"
 mockitoVersion = "5.14.2"
 multithreadedTCVersion = "1.01"
 openWebBeansVersion = "2.0.28"
+xbeanVersion = "4.21"
 shiroVersion = "2.0.6"
 snappyVersion = "0.4"
 springBootVersion = "4.0.11"
@@ -63,6 +64,8 @@ mockito = { module = "org.mockito:mockito-core", version.ref = "mockitoVersion" 
 multithreadedtc = { module = "edu.umd.cs.mtc:multithreadedtc", version.ref = "multithreadedTCVersion" }
 openwebbeans-impl = { module = "org.apache.openwebbeans:openwebbeans-impl", version.ref = "openWebBeansVersion" }
 openwebbeans-se = { module = "org.apache.openwebbeans:openwebbeans-se", version.ref = "openWebBeansVersion" }
+xbean-asm9-shaded = { module = "org.apache.xbean:xbean-asm9-shaded", version.ref = "xbeanVersion" }
+xbean-finder-shaded = { module = "org.apache.xbean:xbean-finder-shaded", version.ref = "xbeanVersion" }
 openwebbeans-spi = { module = "org.apache.openwebbeans:openwebbeans-spi", version.ref = "openWebBeansVersion" }
 shiro-core = { module = "org.apache.shiro:shiro-core", version.ref = "shiroVersion" }
 snappy = { module = "org.iq80.snappy:snappy", version.ref = "snappyVersion" }
