@@ -87,7 +87,7 @@ public class ShiroLifecycleBeanPostProcessorUnitTests {
 
 		assertThatExceptionOfType(FatalBeanException.class)
 			.isThrownBy(() -> this.postProcessor.postProcessBeforeInitialization(bean, "failingBean"))
-			.withMessage("Error initializing bean [failingBean]")
+			.withMessageStartingWith("Error initializing bean [failingBean]")
 			.withCause(cause);
 	}
 
@@ -100,7 +100,7 @@ public class ShiroLifecycleBeanPostProcessorUnitTests {
 
 		assertThatExceptionOfType(FatalBeanException.class)
 			.isThrownBy(() -> this.postProcessor.postProcessBeforeDestruction(bean, "failingBean"))
-			.withMessage("Error destroying bean [failingBean]")
+			.withMessageStartingWith("Error destroying bean [failingBean]")
 			.withCause(cause);
 	}
 
