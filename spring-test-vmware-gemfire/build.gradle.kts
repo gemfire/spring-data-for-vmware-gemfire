@@ -90,7 +90,7 @@ dependencies {
 }
 
 repositories {
-    val additionalMavenRepoURLs: String? by project
+    val additionalMavenRepoURLs = project.findProperty("additionalMavenRepoURLs") as String?
     additionalMavenRepoURLs?.apply {
         if (this.isNotEmpty() && this.isNotBlank()) {
             this.split(",").forEach {
