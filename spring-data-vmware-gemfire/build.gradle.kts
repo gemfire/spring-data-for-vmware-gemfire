@@ -149,7 +149,7 @@ gradle.taskGraph.whenReady {
 }
 
 repositories {
-  val additionalMavenRepoURLs: String by project
+  val additionalMavenRepoURLs = project.property("additionalMavenRepoURLs") as String
   if (additionalMavenRepoURLs.isNotEmpty() && additionalMavenRepoURLs.isNotBlank()) {
     additionalMavenRepoURLs.split(",").forEach {
       project.repositories.maven {
@@ -173,10 +173,10 @@ tasks.register("copyJavadocsToBucket") {
   dependsOn(tasks.named("javadocJar"))
   doLast {
     val storage =
-      StorageOptions.newBuilder().setProjectId(project.properties["docsGCSProject"].toString()).setCredentials(
-        GoogleCredentials.fromStream(FileInputStream(project.properties["docsGCSProjectCredentials"].toString()))).build().getService()
+      StorageOptions.newBuilder().setProjectId(project.findProperty("docsGCSProject").toString()).setCredentials(
+        GoogleCredentials.fromStream(FileInputStream(project.findProperty("docsGCSProjectCredentials").toString()))).build().getService()
     val blobId = BlobId.of(
-      project.properties["docsGCSBucket"].toString(),
+      project.findProperty("docsGCSBucket").toString(),
       "${publishingDetails.artifactName.get()}/${project.version}/${
         tasks.named("javadocJar").get().outputs.files.singleFile.name
       }"
