@@ -60,38 +60,7 @@ dependencyResolutionManagement {
   }
   versionCatalogs {
     create("libs") {
-      overrideProperty("annotationApiVersion")
-      overrideProperty("antlrVersion")
-      overrideProperty("aspectJVersion")
-      overrideProperty("assertJVersion")
-      overrideProperty("awaitilityVersion")
-      overrideProperty("cacheApiVersion")
-      overrideProperty("cdiApiVersion")
-      overrideProperty("derbyVersion")
-      overrideProperty("gemFireTestContainersVersion")
       overrideProperty("gemfireVersion")
-      overrideProperty("googleCloudStorageVersion")
-      overrideProperty("interceptorApiVersion")
-      overrideProperty("jUnitJupiterVersion")
-      overrideProperty("jUnitVersion")
-      overrideProperty("jacksonVersion")
-      overrideProperty("log4JVersion")
-      overrideProperty("logbackVersion")
-      overrideProperty("lombokPluginVersion")
-      overrideProperty("lombokVersion")
-      overrideProperty("mockitoVersion")
-      overrideProperty("multithreadedTCVersion")
-      overrideProperty("openWebBeansVersion")
-      overrideProperty("shiroVersion")
-      overrideProperty("snappyVersion")
-      overrideProperty("springBootVersion")
-      overrideProperty("springDataBomVersion")
-      overrideProperty("springDataVersion")
-      overrideProperty("springDependencyManagementVersion")
-      overrideProperty("springFrameworkVersion")
-      overrideProperty("springShellVersion")
-      overrideProperty("versionCatalogUpdateVersion")
-      overrideProperty("versionsVersion")
     }
   }
 }
