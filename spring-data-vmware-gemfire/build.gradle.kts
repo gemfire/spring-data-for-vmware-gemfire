@@ -72,8 +72,8 @@ tasks.withType<JavaCompile>().configureEach {
   options.compilerArgs.add("-parameters")
 }
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-data-${baseSpringVersion}-gemfire-${baseGemFireVersion}")
@@ -143,7 +143,7 @@ tasks {
   test {
     forkEvery = 1
 //  maxParallelForks = 1
-    val springTestGemfireDockerImage: String by project
+    val springTestGemfireDockerImage = project.property("springTestGemfireDockerImage") as String
 
     systemProperty(
       "java.util.logging.config.file",
@@ -163,7 +163,7 @@ tasks {
   getByName("testOn21", Test::class) {
     forkEvery = 1
 //  maxParallelForks = 1
-    val springTestGemfireDockerImage: String by project
+    val springTestGemfireDockerImage = project.property("springTestGemfireDockerImage") as String
 
     systemProperty(
       "java.util.logging.config.file",
@@ -212,7 +212,7 @@ gradle.taskGraph.whenReady {
 }
 
 repositories {
-  val additionalMavenRepoURLs: String by project
+  val additionalMavenRepoURLs = project.property("additionalMavenRepoURLs") as String
   if (additionalMavenRepoURLs.isNotEmpty() && additionalMavenRepoURLs.isNotBlank()) {
     additionalMavenRepoURLs.split(",").forEach {
       project.repositories.maven {
@@ -227,10 +227,10 @@ tasks.register("copyJavadocsToBucket") {
   dependsOn(tasks.named("javadocJar"))
   doLast {
     val storage =
-      StorageOptions.newBuilder().setProjectId(project.properties["docsGCSProject"].toString()).setCredentials(
-        GoogleCredentials.fromStream(FileInputStream(project.properties["docsGCSProjectCredentials"].toString()))).build().getService()
+      StorageOptions.newBuilder().setProjectId(project.findProperty("docsGCSProject").toString()).setCredentials(
+        GoogleCredentials.fromStream(FileInputStream(project.findProperty("docsGCSProjectCredentials").toString()))).build().getService()
     val blobId = BlobId.of(
-      project.properties["docsGCSBucket"].toString(),
+      project.findProperty("docsGCSBucket").toString(),
       "${publishingDetails.artifactName.get()}/${project.version}/${
         tasks.named("javadocJar").get().outputs.files.singleFile.name
       }"
