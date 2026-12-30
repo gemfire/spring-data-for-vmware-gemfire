@@ -67,8 +67,8 @@ tasks.withType<JavaCompile>().configureEach {
   options.compilerArgs.add("-parameters")
 }
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-data-${baseSpringVersion}-gemfire-${baseGemFireVersion}")
@@ -146,7 +146,7 @@ tasks {
 }
 
 repositories {
-  val additionalMavenRepoURLs: String by project
+  val additionalMavenRepoURLs = project.property("additionalMavenRepoURLs") as String
   if (additionalMavenRepoURLs.isNotEmpty() && additionalMavenRepoURLs.isNotBlank()) {
     additionalMavenRepoURLs.split(",").forEach {
       project.repositories.maven {
@@ -161,9 +161,9 @@ tasks.register("copyJavadocsToBucket") {
   dependsOn(tasks.named("javadocJar"))
   doLast {
     val storage =
-      StorageOptions.newBuilder().setProjectId(project.properties["docsGCSProject"].toString()).setCredentials(
-        GoogleCredentials.fromStream(FileInputStream(project.properties["docsGCSProjectCredentials"].toString()))).build().getService()
-    val blobId = BlobId.of(project.properties["docsGCSBucket"].toString(), "${publishingDetails.artifactName.get()}/${project.version}/${tasks.named("javadocJar").get().outputs.files.singleFile.name}")
+      StorageOptions.newBuilder().setProjectId(project.findProperty("docsGCSProject").toString()).setCredentials(
+        GoogleCredentials.fromStream(FileInputStream(project.findProperty("docsGCSProjectCredentials").toString()))).build().getService()
+    val blobId = BlobId.of(project.findProperty("docsGCSBucket").toString(), "${publishingDetails.artifactName.get()}/${project.version}/${tasks.named("javadocJar").get().outputs.files.singleFile.name}")
     val blobInfo = BlobInfo.newBuilder(blobId).build()
     storage.createFrom(blobInfo, tasks.named("javadocJar").get().outputs.files.singleFile.toPath())
   }
