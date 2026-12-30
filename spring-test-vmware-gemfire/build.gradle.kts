@@ -53,8 +53,8 @@ tasks.named<Javadoc>("javadoc") {
     isFailOnError = false
 }
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
     artifactName.set("spring-data-${baseSpringVersion}-gemfire-test-framework-${baseGemFireVersion}")
@@ -93,7 +93,7 @@ dependencies {
 }
 
 repositories {
-    val additionalMavenRepoURLs: String? by project
+    val additionalMavenRepoURLs = project.findProperty("additionalMavenRepoURLs") as String?
     additionalMavenRepoURLs?.apply {
         if (this.isNotEmpty() && this.isNotBlank()) {
             this.split(",").forEach {
