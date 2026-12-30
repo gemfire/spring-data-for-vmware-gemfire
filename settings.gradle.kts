@@ -49,14 +49,38 @@ dependencyResolutionManagement {
   }
   versionCatalogs {
     create("libs") {
-      // Override gemfireVersion only when explicitly passed as a Gradle property (-PgemfireVersion).
-      // The TOML is the source of truth for normal builds.
-      val gemfireVersion = providers.gradleProperty("gemfireVersion").orNull
-
-      if (gemfireVersion != null) {
-        logger.debug("Overriding gemfireVersion: $gemfireVersion")
-        version("gemfireVersion", gemfireVersion)
-      }
+      overrideProperty("annotationApiVersion")
+      overrideProperty("antlrVersion")
+      overrideProperty("aspectJVersion")
+      overrideProperty("assertJVersion")
+      overrideProperty("awaitilityVersion")
+      overrideProperty("cacheApiVersion")
+      overrideProperty("cdiApiVersion")
+      overrideProperty("derbyVersion")
+      overrideProperty("gemFireTestContainersVersion")
+      overrideProperty("gemfireVersion")
+      overrideProperty("googleCloudStorageVersion")
+      overrideProperty("interceptorApiVersion")
+      overrideProperty("jUnitJupiterVersion")
+      overrideProperty("jUnitPlatformVersion")
+      overrideProperty("jUnitVersion")
+      overrideProperty("jacksonAnnotationVersion")
+      overrideProperty("jacksonVersion")
+      overrideProperty("log4JVersion")
+      overrideProperty("logbackVersion")
+      overrideProperty("lombokPluginVersion")
+      overrideProperty("lombokVersion")
+      overrideProperty("mockitoVersion")
+      overrideProperty("multithreadedTCVersion")
+      overrideProperty("openWebBeansVersion")
+      overrideProperty("shiroVersion")
+      overrideProperty("snappyVersion")
+      overrideProperty("springBootVersion")
+      overrideProperty("springDataVersion")
+      overrideProperty("springFrameworkVersion")
+      overrideProperty("springShellVersion")
+      overrideProperty("versionCatalogUpdateVersion")
+      overrideProperty("versionsVersion")
     }
   }
 }
@@ -85,4 +109,18 @@ fun org.gradle.api.artifacts.dsl.RepositoryHandler.addGemFireRepositories(
     }
   if (addGradlePluginPortal) gradlePluginPortal()
   if (addMavenCentral) mavenCentral()
+}
+
+// Gradle has no built-in way to override a version catalog value from the command line
+// (https://github.com/gradle/gradle/issues/20070). Overriding it in settings is the
+// supported approach: pass -P<versionName>=<version> or -D<versionName>=<version>.
+fun VersionCatalogBuilder.overrideProperty(property: String) {
+  val value = System.getProperty(property)
+    ?: (settings as? ExtensionAware)?.extensions?.extraProperties?.let {
+      if (it.has(property)) it.get(property) as? String else null
+    }
+  if (value != null) {
+    logger.debug("Overriding $property: $value")
+    version(property, value)
+  }
 }
